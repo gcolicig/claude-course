@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code Kurs</title>
+<meta name="claude:search" content="A bilingual (German and English) self-paced course on Claude Code best practices, from setup to agents, skills, hooks, MCP and orchestration workflows. Learners move through eleven modules on a course map, read key ideas with linked sources, try exercises, answer quiz questions and track progress. Dark deep-blue interface with sky-blue and pink accents, like an online learning platform or interactive tutorial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header id="top">
+  <a class="brand" href="#start" id="brand">Claude Code <span>Kurs</span></a>
+  <div class="prog" aria-live="polite"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 / 11</span></div>
+  <div class="lang" role="group" aria-label="Sprache / Language">
+    <button id="l-de" data-l="de" aria-pressed="true">DE</button>
+    <button id="l-en" data-l="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<section class="band hero" id="hero">
+  <div class="wrap">
+    <h1 id="h-title">Von Vibe Coding zu Agentic Engineering</h1>
+    <p class="sub" id="h-sub">Ein Kurs in elf Modulen, aufgebaut auf dem Repo claude-code-best-practice.</p>
+    <ol class="map" id="map"></ol>
+    <p class="note" id="h-note"></p>
+  </div>
+</section>
+
+<main class="band" id="main">
+  <div class="wrap lay">
+    <article id="mod"></article>
+  </div>
+</main>
+
+<section class="band srcband" id="all-sources">
+  <div class="wrap">
+    <h2 id="s-title">Alle Quellen</h2>
+    <p id="s-lead"></p>
+    <div class="srcgrid" id="srcall"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap" id="foot"></div>
+</footer>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
