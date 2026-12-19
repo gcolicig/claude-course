@@ -105,3 +105,7 @@ fieldset.q{min-inline-size:0}
 .qfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .score{margin:0;font-weight:600;color:var(--sky)}
 h2:focus{outline:none}
+header{flex-wrap:nowrap}
+.brand{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto}
+.prog,.lang{flex:none}
+@media(max-width:420px){.bar{display:none}.brand{font-size:16px}header{padding-inline:12px}}
