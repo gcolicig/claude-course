@@ -1,8 +1,10 @@
 {
 const UI = {
   title: t('From vibe coding to agentic engineering', 'Von Vibe Coding zu Agentic Engineering'),
-  sub: t('A self-paced course in eleven modules on Claude Code best practices, with a final test. Every point links to the source it comes from.',
-         'Ein Kurs im eigenen Tempo, in elf Modulen mit Abschlusstest, zu Best Practices für Claude Code. Jeder Punkt verlinkt die Quelle, aus der er stammt.'),
+  sub: t('A self-paced course in five parts and twelve modules: from the agentic loop to steering, securing, checking and scaling Claude Code. One practice project runs through all exercises.',
+         'Ein Kurs im eigenen Tempo, in fünf Teilen und zwölf Modulen: vom agentischen Loop über Steuern, Absichern und Prüfen bis zum Skalieren mit Claude Code. Ein Übungsprojekt zieht sich durch alle Übungen.'),
+  who: t('<b>For</b> developers who want to use Claude Code in daily work, from first install to autonomous runs. <b>You need</b> a terminal, Git basics, a Claude subscription or Console access, and Node.js 18+ for the practice project. <b>How to use it:</b> each module shows its core points; open "In depth" when you want more. About 4 hours with exercises.',
+         '<b>Für</b> Entwicklerinnen und Entwickler, die Claude Code im Alltag einsetzen wollen, von der ersten Installation bis zu autonomen Läufen. <b>Du brauchst</b> ein Terminal, Git-Grundlagen, ein Claude-Abo oder Console-Zugang und Node.js 18+ für das Übungsprojekt. <b>So nutzt du ihn:</b> Jedes Modul zeigt seine Kernpunkte; "Vertiefung" klappst du auf, wenn du mehr willst. Rund 4 Stunden mit Übungen.'),
   note: t('Based on <a href="https://github.com/shanraisshan/claude-code-best-practice">shanraisshan/claude-code-best-practice</a> (MIT), snapshot of 19 Dec 2026, checked against the official Claude Code docs and <a href="https://claude.dev/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code best practices</a> (16 Dec 2026). Where the two differ, the course follows the docs and says so. Claude Code changes fast: check the linked docs for current details.',
           'Basiert auf <a href="https://github.com/shanraisshan/claude-code-best-practice">shanraisshan/claude-code-best-practice</a> (MIT), Stand 19.12.2026, abgeglichen mit der offiziellen Claude-Code-Doku und <a href="https://claude.dev/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code best practices</a> (16.12.2026). Wo sich beide unterscheiden, folgt der Kurs der Doku und sagt das. Claude Code ändert sich schnell: Prüfe die verlinkten Docs für aktuelle Details.'),
   brand: t('Course', 'Kurs'),
@@ -11,6 +13,14 @@ const UI = {
   of: t('of', 'von'),
   min: t('approx. {n} min', 'ca. {n} Min.'),
   goals: t('Learning objectives', 'Lernziele'),
+  part: t('Part', 'Teil'),
+  deep: t('In depth', 'Vertiefung'),
+  practice: t('Practice tip', 'Praxistipp'),
+  practiceTitle: t('Experience from practitioners, not confirmed by the official docs', 'Erfahrungswert aus der Praxis, nicht durch die offizielle Doku belegt'),
+  files: t('Templates', 'Vorlagen'),
+  take: t('Key takeaways', 'Kernaussagen'),
+  tools: t('Decision table: which tool for what', 'Entscheidungstabelle: welches Werkzeug wofür'),
+  exProject: t('Practice project', 'Übungsprojekt'),
   try: t('Try it', 'Ausprobieren'),
   quiz: t('Check yourself', 'Selbsttest'),
   reset: t('Reset quiz', 'Quiz zurücksetzen'),
@@ -22,8 +32,8 @@ const UI = {
   isRight: t('(correct answer)', '(richtige Antwort)'), isMine: t('(your answer)', '(deine Antwort)'),
   test: t('Final test', 'Abschlusstest'),
   toTest: t('Go to the final test', 'Zum Abschlusstest'),
-  testLead: t('Nine scenario questions across all modules. Answer them after working through the course.',
-              'Neun Praxisfragen über alle Module. Beantworte sie, nachdem du den Kurs durchgearbeitet hast.'),
+  testLead: t('Ten scenario questions across all modules. Answer them after working through the course.',
+              'Zehn Praxisfragen über alle Module. Beantworte sie, nachdem du den Kurs durchgearbeitet hast.'),
   score: t('{r} of {n} correct', '{r} von {n} richtig'),
   progress: t('Modules done', 'Erledigte Module'),
   allT: t('All sources', 'Alle Quellen'),
@@ -51,9 +61,15 @@ const ids = MODULES.map(m => m.id);
 const TEST = 'test';
 const cur = () => { const h = location.hash.slice(1); return ids.includes(h) || h === TEST ? h : ids[0]; };
 const docUrl = u => st.lang === 'de' ? u.replace('https://code.claude.com/docs/en/', 'https://code.claude.com/docs/de/') : u;
+const kind = u => /code\.claude\.com\/docs/.test(u) ? 'docs' : /(claude\.com|claude\.dev|anthropic\.com|academy\.claude)/.test(u) ? 'anthropic' : /shanraisshan|gcolicig/.test(u) ? 'repo' : /x\.com/.test(u) ? 'x' : /youtu/.test(u) ? 'video' : 'web';
+const KIND = { docs: t('Docs', 'Doku'), anthropic: t('Anthropic', 'Anthropic'), repo: t('Repo', 'Repo'), x: t('X', 'X'), video: t('Video', 'Video'), web: t('Web', 'Web') };
+const official = u => ['docs', 'anthropic'].includes(kind(u));
+const byWeight = list => [...list].sort((a, b) => official(b[1]) - official(a[1]));
 const link = ([l, u]) => `<a href="${esc(docUrl(u))}" target="_blank" rel="noopener">${esc(l)}</a>`;
+const chip = ([l, u]) => `<a href="${esc(docUrl(u))}" target="_blank" rel="noopener" class="k-${kind(u)}"><span class="kind">${L(KIND[kind(u)])}</span> ${esc(l)}</a>`;
 const uniq = list => { const seen = new Set(); return list.filter(([, u]) => !seen.has(u) && seen.add(u)); };
-const modSrc = m => uniq([].concat(...m.points.map(p => p.src), m.table ? [m.table.src] : []));
+const modSrc = m => byWeight(uniq([].concat(...m.points.map(p => p.src), m.table ? [m.table.src] : [])));
+const partOf = m => PARTS.findIndex(p => p.id === m.part);
 
 /* Stable per-question shuffle, so the correct answer is not always in the same position. */
 function order(key, n) {
@@ -71,6 +87,7 @@ function head() {
   $('brand').innerHTML = 'Claude Code <span>' + L(UI.brand) + '</span>';
   $('h-title').textContent = L(UI.title);
   $('h-sub').textContent = L(UI.sub);
+  $('h-who').innerHTML = L(UI.who);
   $('h-note').innerHTML = L(UI.note);
   $('s-title').textContent = L(UI.allT);
   $('s-lead').textContent = L(UI.allL);
@@ -93,13 +110,14 @@ function map() {
   const tile = (id, dot, label, cls) =>
     `<li><a href="#${id}" data-go="${id}" class="${cls} ${id === c ? 'cur' : ''}"${id === c ? ' aria-current="step"' : ''}>
       <span class="dot" aria-hidden="true">${dot}</span><span class="t">${esc(label)}${cls === 'done' ? `<span class="sr"> (${esc(L(UI.done))})</span>` : ''}</span></a></li>`;
-  $('map').innerHTML = MODULES.map((m, i) => tile(m.id, st.done[m.id] ? '&#10003;' : i + 1, L(m.short), st.done[m.id] ? 'done' : '')).join('') +
-    tile(TEST, '&#9733;', L(UI.test), 'final');
+  $('map').innerHTML = PARTS.map((p, pi) => `<div class="part"><h2 class="ph"><span>${L(UI.part)} ${pi + 1}</span> ${esc(L(p.title))}</h2><ol class="map">${
+    MODULES.map((m, i) => [m, i]).filter(([m]) => m.part === p.id).map(([m, i]) => tile(m.id, st.done[m.id] ? '&#10003;' : i + 1, L(m.short), st.done[m.id] ? 'done' : '')).join('')
+  }${pi === PARTS.length - 1 ? tile(TEST, '&#9733;', L(UI.test), 'final') : ''}</ol></div>`).join('');
 }
 
 function table(tb) {
   if (!tb) return '';
-  return `<div class="box"><div class="scroll"><table class="stack"><thead><tr>${tb.head.map(h => `<th>${esc(L(h))}</th>`).join('')}</tr></thead>
+  return `<div class="box"><div class="boxh"><span>${L(UI.tools)}</span></div><div class="scroll"><table class="stack"><thead><tr>${tb.head.map(h => `<th>${esc(L(h))}</th>`).join('')}</tr></thead>
     <tbody>${tb.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(L(c))}</td>` : `<th scope="row">${esc(L(c))}</th>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
 }
 
@@ -137,20 +155,29 @@ function testView() {
     <div class="nav"><a class="btn" href="#${last.id}" data-go="${last.id}">&larr; ${L(UI.prev)}</a></div>`;
 }
 
+function point(p) {
+  const tip = !p.src.some(([, u]) => official(u));
+  return `<section class="pt"><h3>${esc(L(p.h))}${tip ? ` <span class="badge" title="${esc(L(UI.practiceTitle))}">${L(UI.practice)}<span class="sr">: ${esc(L(UI.practiceTitle))}</span></span>` : ''}</h3><p>${L(p.p)}</p><div class="cites">${byWeight(p.src).map(chip).join('')}</div></section>`;
+}
+
 function mod() {
   const id = cur();
   if (id === TEST) return testView();
   const i = ids.indexOf(id), m = MODULES[i];
   const prev = MODULES[i - 1], next = MODULES[i + 1];
   $('mod').innerHTML = `
-    <p class="kick">${L(UI.module)} ${i + 1} ${L(UI.of)} ${ids.length} &middot; ${F(UI.min, { n: m.time })}</p>
+    <p class="kick">${L(UI.part)} ${partOf(m) + 1} &middot; ${esc(L(PARTS[partOf(m)].title))} &middot; ${L(UI.module)} ${i + 1} ${L(UI.of)} ${ids.length} &middot; ${F(UI.min, { n: m.time })}</p>
     <h2 tabindex="-1" id="mod-h">${esc(L(m.title))}</h2>
+    ${!prev || prev.part !== m.part ? `<p class="pintro">${esc(L(PARTS[partOf(m)].intro))}</p>` : ''}
     <p class="lead">${L(m.lead)}</p>
     <div class="goals"><h3>${L(UI.goals)}</h3><ul>${m.goals.map(g => `<li>${esc(L(g))}</li>`).join('')}</ul></div>
-    ${m.points.map(p => `<section class="pt"><h3>${esc(L(p.h))}</h3><p>${L(p.p)}</p><div class="cites">${p.src.map(link).join('')}</div></section>`).join('')}
+    ${m.points.filter(p => p.level !== 'deep').map(point).join('')}
     ${table(m.table)}
+    ${m.points.some(p => p.level === 'deep') ? `<details class="deep"><summary>${L(UI.deep)} (${m.points.filter(p => p.level === 'deep').length})</summary>${m.points.filter(p => p.level === 'deep').map(point).join('')}</details>` : ''}
     ${m.code ? `<div class="box"><div class="boxh"><span>${esc(L(m.code.cap))}</span><button class="copy" id="copy">${L(UI.copy)}</button></div><pre><code id="code">${esc(m.code.text)}</code></pre></div>` : ''}
-    <div class="ex"><h3>${L(UI.try)}</h3><p>${L(m.exercise)}</p><p class="check">${L(m.check)}</p></div>
+    ${m.files ? `<p class="files"><b>${L(UI.files)}:</b> ${m.files.map(([l, f]) => `<a href="${esc(f)}"${/^https?:/.test(f) ? ' target="_blank" rel="noopener"' : ' download'}>${esc(L(l))}</a>`).join(' &middot; ')}</p>` : ''}
+    <div class="ex"><h3>${L(UI.try)} <span class="exp">${L(UI.exProject)}</span></h3><p>${L(m.exercise)}</p><p class="check">${L(m.check)}</p></div>
+    <div class="take"><h3>${L(UI.take)}</h3><ul>${m.takeaways.map(x => `<li>${esc(L(x))}</li>`).join('')}</ul></div>
     ${quizBlock(id, m.quiz, L(UI.quiz))}
     <div class="msrc"><h3>${L(UI.sources)}</h3><ul>${modSrc(m).map(x => `<li>${link(x)}</li>`).join('')}</ul></div>
     <div class="nav">

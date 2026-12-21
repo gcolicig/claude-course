@@ -1,0 +1,13 @@
+{
+  "name": "veloverleih",
+  "version": "1.0.0",
+  "description": "Practice project for the Claude Code course: bike rental price calculator",
+  "type": "module",
+  "private": true,
+  "bin": { "veloverleih": "src/cli.js" },
+  "scripts": {
+    "test": "node --test",
+    "price": "node src/cli.js"
+  },
+  "engines": { "node": ">=18" }
+}

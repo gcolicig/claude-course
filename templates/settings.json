@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(/.env)",
+      "Read(/.env.*)",
+      "Read(~/.ssh/**)",
+      "Edit(/test/acceptance/**)"
+    ]
+  },
+  "autoMode": {
+    "environment": ["$defaults", "Source control: my own GitHub account and the veloverleih repository"],
+    "soft_deny": ["$defaults", "Publishing a package or deploying anything needs an explicit request"]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "\"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/stop-check.sh" }
+        ]
+      }
+    ]
+  }
+}
